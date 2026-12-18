@@ -4,6 +4,8 @@ The manual set for HB COSMAC, the COSMAC VIP emulator: four guides to doing some
 five reference documents to look something up in. Start with the guide that
 matches what you are doing.
 
+[Project roadmap](ROADMAP.md) — the native 1802 workshop and future capabilities.
+
 ## Guides
 
 | if you want to | read |

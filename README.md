@@ -23,4 +23,6 @@ The emulator also includes an assembler, debugger, monitor and program library.
 [Instructions](docs/instructions.md) | [User manual](docs/user-manual.md) |
 [VIP hardware and firmware](docs/vip.md) | [Programming reference](docs/programmer-reference.md)
 
+[Roadmap](docs/ROADMAP.md)
+
 MIT; see [NOTICE](NOTICE) for provenance and licensing.
