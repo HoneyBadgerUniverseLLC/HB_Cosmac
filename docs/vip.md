@@ -1,9 +1,10 @@
-# The COSMAC VIP
+# The COSMAC VIP in HB COSMAC
 
 The machine CHIP-8 was written for, built out of parts that are emulated one at
 a time: a CDP1802 processor, four kilobytes of RAM, a display in that RAM, a
-row-scanned keypad, and the 1977 interpreter itself — as 1802 firmware, not as
-Python.
+row-scanned keypad, and a source-built CHIP-8 interpreter — executed as 1802 firmware, not as
+Python. The firmware reconstructs the original arrangement rather than copying
+the historical RCA ROM.
 
 The native platform (`chip8/machine.py`) decodes a CHIP-8 opcode in Python. This
 one runs a second, much older computer, and CHIP-8 is a program on it.

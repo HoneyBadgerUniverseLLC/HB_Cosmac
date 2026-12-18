@@ -1,6 +1,6 @@
 # User manual
 
-How to drive the COSMAC VIP emulator: the frontends, the keys, the monitor, the
+How to drive HB COSMAC, the COSMAC VIP emulator: the frontends, the keys, the monitor, the
 debugger, the library browser and the scripting flags.
 
 If you have not run it yet, start with [instructions](instructions.md).
