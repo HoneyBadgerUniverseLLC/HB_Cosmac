@@ -1,8 +1,8 @@
-"""Draw an original, restrained 1802-board icon for HB 1802 Lab."""
+"""Draw an original, restrained 1802-board icon for HB Olbers."""
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 import sys
-out=Path(sys.argv[1])/"HB1802Lab.iconset"; out.mkdir(parents=True,exist_ok=True)
+out=Path(sys.argv[1])/"HBOlbers.iconset"; out.mkdir(parents=True,exist_ok=True)
 im=Image.new("RGBA",(1024,1024))
 d=ImageDraw.Draw(im)
 d.rounded_rectangle((72,72,952,952),radius=190,fill="#243F40")
@@ -22,4 +22,4 @@ for size in (16,32,128,256,512):
     for scale in (1,2):
         suffix="" if scale==1 else "@2x"
         im.resize((size*scale,size*scale),Image.Resampling.LANCZOS).save(out/f"icon_{size}x{size}{suffix}.png")
-im.save(Path(sys.argv[1])/"HB-1802-Lab-1024.png")
+im.save(Path(sys.argv[1])/"HB-Olbers-1024.png")

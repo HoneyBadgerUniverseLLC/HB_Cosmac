@@ -1,6 +1,6 @@
 # User manual
 
-How to drive HB COSMAC, the COSMAC VIP emulator: the frontends, the keys, the monitor, the
+How to drive HB Olbers, the COSMAC VIP emulator: the frontends, the keys, the monitor, the
 debugger, the library browser and the scripting flags.
 
 If you have not run it yet, start with [instructions](instructions.md).
@@ -32,7 +32,7 @@ if a display exists but libX11 cannot reach it, and `headless` otherwise.
 
 ### application
 
-`chip8-vip` (or `chip8 gui`, or the *COSMAC VIP* entry in the application menu)
+`chip8-vip` (or `chip8 gui`, or the *HB Olbers* entry in the application menu)
 opens the full desktop application. It runs the VIP by default and the native
 machine on request. Its right panel is a machine front panel: the CHIP-8
 registers, the 1802's D/DF/Q/IE/P/X, an on-screen hex keypad, and a monitor that

@@ -83,7 +83,7 @@ struct PanelView: View {
     func hex(_ n:Int, _ width:Int=4)->String{String(format:"%0*X",width,n)}
     var body: some View {
         VStack(alignment:.leading,spacing:14){
-            HStack{VStack(alignment:.leading){Text("HB 1802 Lab").font(.largeTitle.bold());Text("CDP1802 • CHIP-8 front panel").foregroundStyle(.secondary)};Spacer();Menu("Programs"){
+            HStack{VStack(alignment:.leading){Text("HB Olbers").font(.largeTitle.bold());Text("CDP1802 • CHIP-8 front panel").foregroundStyle(.secondary)};Spacer();Menu("Programs"){
                 Button("Front panel demo"){panel.loadDemo("demo","Front panel demo")}
                 Button("Bounce"){panel.loadDemo("bounce","Bounce")}
                 Button("Countdown"){panel.loadDemo("countdown","Countdown")}
@@ -150,7 +150,7 @@ struct PanelView: View {
         .fileImporter(isPresented:$importer,allowedContentTypes:[UTType(filenameExtension:"ch8") ?? .data]) { result in if case .success(let url)=result{panel.open(url)} }
     }
 }
-@main struct HB1802LabApp: App {
+@main struct HBOlbersApp: App {
     init(){
         if CommandLine.arguments.contains("--smoke-test"){
             guard let path=Bundle.main.resourcePath, path.withCString({hb_init($0)}) != 0 else {fputs("Init failed\n",stderr);exit(1)}
@@ -166,5 +166,5 @@ struct PanelView: View {
             print("VIP bridge smoke PASS: \(frame.filter{$0 != 0}.count) lit pixels; \(s)");exit(0)
         }
     }
-    var body: some Scene { Window("HB 1802 Lab",id:"main"){PanelView()}.commands { CommandGroup(replacing: .help) { Button("HB 1802 Lab Help") { NSApp.orderFrontStandardAboutPanel(options: [.applicationName: "HB 1802 Lab", .credits: NSAttributedString(string: "An independent CDP1802 and CHIP-8 educational emulator. Choose a bundled program or open a lawfully obtained binary CHIP-8 program. Use Run, Pause, Step or Reset and the hexadecimal keypad. Not affiliated with RCA or its successors. No network access or account required.")]) } } } }
+    var body: some Scene { Window("HB Olbers",id:"main"){PanelView()}.commands { CommandGroup(replacing: .help) { Button("HB Olbers Help") { NSApp.orderFrontStandardAboutPanel(options: [.applicationName: "HB Olbers", .credits: NSAttributedString(string: "Named for Heinrich Wilhelm Olbers, discoverer of Pallas in 1802. An independent CDP1802 and CHIP-8 educational emulator. Choose a bundled program or open a lawfully obtained binary CHIP-8 program. Use Run, Pause, Step or Reset and the hexadecimal keypad. Not affiliated with RCA or its successors. No network access or account required.")]) } } } }
 }

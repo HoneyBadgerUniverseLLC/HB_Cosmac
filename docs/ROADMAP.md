@@ -1,6 +1,6 @@
-# HB COSMAC roadmap
+# HB Olbers roadmap
 
-HB COSMAC is a reimagining of the RCA COSMAC VIP: an approachable virtual
+HB Olbers is a reimagining of the RCA COSMAC VIP: an approachable virtual
 CDP1802 computer with CHIP-8 as its flagship application. The existing
 CHIP-8 environment remains available throughout the work. Historical accuracy
 matters, but reconstructed firmware and extensions must be labeled as such.

@@ -1,4 +1,6 @@
-# HB 1802 Lab — macOS edition qualification
+# HB Olbers — macOS edition qualification
+
+Prior records are historical; they describe earlier names and build identifiers.
 
 The December 17 record below is historical (former product name HB COSMAC).
 
@@ -70,3 +72,10 @@ Verified on Mac Studio:
 Evidence: sibling QA directory logs regression.log, adapter-extended.log, build-minimal.log, minimal-arm64.log, minimal-x86_64.log and minimal-launch.result.
 
 **Release status: HOLD.** No App Store distribution or installer signing identity available in the tested keychain; ad-hoc build is not submission-ready. No physical Intel or macOS 14 runtime verification, complete interactive UI/accessibility QA, formal international trademark clearance, full bundled provenance review, final public support/privacy links, screenshots or App Store validation. See APP_STORE_PREPARATION.md.
+
+
+## December 18 — HB Olbers 1.0.0 (3)
+
+Maintainer selected HB Olbers after preliminary name screening. The name commemorates Heinrich Wilhelm Olbers' discovery of Pallas in 1802. Prior brand names are retained solely in historical records and provenance. Existing CLI, Python package, desktop integration identifiers and genuine historical machine terminology remain compatible.
+
+Mac Studio on macOS 27.3: fresh regression 377 passed, one skipped, no failures (378 discovered); extended adapter 7/7 passed, including random ROM recovery and 3600-frame run. Universal build completed, strict ad-hoc signature verified, native and Rosetta smoke outputs identical, ordinary UI launch survived eight seconds. New bundle identifier com.honeybadgeruniverse.hbolbers. No core algorithm changes. App Store signing still blocked by missing proper distribution identities; interactive UX, full rights review and external platform checks remain release gates. Logs: regression.log, adapter.log, build.log, arm64.log, x86_64.log and startup.result in the QA directory.

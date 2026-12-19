@@ -561,7 +561,7 @@ def _desktop(args: argparse.Namespace) -> int:
         paths = desktop.install()
         for path in paths:
             print(f"installed {path}")
-        print("COSMAC VIP is now in the application menu; .ch8 files offer it too.")
+        print("HB Olbers is now in the application menu; .ch8 files offer it too.")
     else:
         paths = desktop.uninstall()
         for path in paths:
@@ -781,7 +781,7 @@ def build_parser() -> argparse.ArgumentParser:
     )
     vip.set_defaults(handler=_vip)
 
-    gui = sub.add_parser("gui", help="run the COSMAC VIP desktop application")
+    gui = sub.add_parser("gui", help="run the HB Olbers desktop application")
     gui.add_argument("program", nargs="?", help="a .ch8 listing or binary ROM")
     gui.add_argument(
         "--platform",
@@ -801,7 +801,7 @@ def build_parser() -> argparse.ArgumentParser:
     gui.set_defaults(handler=_gui)
 
     desktop = sub.add_parser(
-        "desktop", help="install or remove the COSMAC VIP desktop application"
+        "desktop", help="install or remove the HB Olbers desktop application"
     )
     desktop.add_argument("action", choices=("install", "uninstall"))
     desktop.set_defaults(handler=_desktop)

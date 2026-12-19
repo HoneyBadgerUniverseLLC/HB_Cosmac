@@ -1,6 +1,6 @@
 # Documentation
 
-The manual set for HB COSMAC, the COSMAC VIP emulator: four guides to doing something, and
+The manual set for HB Olbers, the COSMAC VIP emulator: four guides to doing something, and
 five reference documents to look something up in. Start with the guide that
 matches what you are doing.
 

@@ -159,7 +159,7 @@ def _run(args: argparse.Namespace, Gtk, Gdk, Gio, GLib) -> int:  # noqa: C901
             self.emulator = None
 
             self.set_default_size(1000, 700)
-            self.set_title("COSMAC VIP")
+            self.set_title("HB Olbers")
             self._build_header()
             self._build_body()
             self._build_actions()
@@ -177,7 +177,7 @@ def _run(args: argparse.Namespace, Gtk, Gdk, Gio, GLib) -> int:  # noqa: C901
         def _build_header(self) -> None:
             header = Gtk.HeaderBar()
             self.set_titlebar(header)
-            self._title = Gtk.Label(label="COSMAC VIP")
+            self._title = Gtk.Label(label="HB Olbers")
             self._title.add_css_class("title")
             header.set_title_widget(self._title)
 
@@ -232,7 +232,7 @@ def _run(args: argparse.Namespace, Gtk, Gdk, Gio, GLib) -> int:  # noqa: C901
             menu.append_section("Run", run)
 
             help_menu = Gio.Menu()
-            help_menu.append("About COSMAC VIP", "win.about")
+            help_menu.append("About HB Olbers", "win.about")
             menu.append_section(None, help_menu)
 
             menu_button = Gtk.MenuButton()
@@ -709,7 +709,7 @@ def _run(args: argparse.Namespace, Gtk, Gdk, Gio, GLib) -> int:  # noqa: C901
             about = Gtk.AboutDialog(
                 transient_for=self,
                 modal=True,
-                program_name="COSMAC VIP",
+                program_name="HB Olbers",
                 version=VERSION,
                 comments=(
                     "CHIP-8 on an emulated COSMAC VIP: the 1802, the display in "
@@ -782,7 +782,7 @@ def _run(args: argparse.Namespace, Gtk, Gdk, Gio, GLib) -> int:  # noqa: C901
                 return
             self._run_button.set_label("Pause" if snapshot.running else "Run")
             name = snapshot.name or "no program"
-            title = f"COSMAC VIP \u00b7 {name} \u00b7 {state}"
+            title = f"HB Olbers \u00b7 {name} \u00b7 {state}"
             if self._last.get("title") != title:
                 self._last["title"] = title
                 self.set_title(title)

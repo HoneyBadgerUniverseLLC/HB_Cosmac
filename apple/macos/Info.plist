@@ -3,21 +3,21 @@
 <plist version="1.0">
 <dict>
 	<key>CFBundleDisplayName</key>
-	<string>HB 1802 Lab</string>
+	<string>HB Olbers</string>
 	<key>CFBundleExecutable</key>
-	<string>HB1802Lab</string>
+	<string>HBOlbers</string>
 	<key>CFBundleIconFile</key>
-	<string>HB1802Lab</string>
+	<string>HBOlbers</string>
 	<key>CFBundleIdentifier</key>
-	<string>com.honeybadgeruniverse.hb1802lab</string>
+	<string>com.honeybadgeruniverse.hbolbers</string>
 	<key>CFBundleName</key>
-	<string>HB 1802 Lab</string>
+	<string>HB Olbers</string>
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>
 	<string>1.0.0</string>
 	<key>CFBundleVersion</key>
-	<string>2</string>
+	<string>3</string>
 	<key>LSApplicationCategoryType</key>
 	<string>public.app-category.education</string>
 	<key>LSMinimumSystemVersion</key>

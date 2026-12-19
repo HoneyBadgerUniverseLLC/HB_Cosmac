@@ -4,15 +4,15 @@ cd "$(dirname "$0")/../.."
 SRC="$PWD/apple/macos"
 PY="/Library/Frameworks/Python.framework/Versions/3.13"
 OUT="$PWD/build/apple-macos"
-APP="$OUT/HB 1802 Lab.app"
+APP="$OUT/HB Olbers.app"
 mkdir -p "$OUT"
 test -f "$PY/Python"
-if [[ -d "$APP" ]]; then mv "$APP" "$OUT/HB 1802 Lab.previous.$(date +%s).app"; fi
+if [[ -d "$APP" ]]; then mv "$APP" "$OUT/HB Olbers.previous.$(date +%s).app"; fi
 mkdir -p "$APP/Contents/"{MacOS,Frameworks,Resources/python,Resources/engine}
 R="$APP/Contents/Resources"
 cp "$SRC/Info.plist" "$APP/Contents/Info.plist"
 python3 "$SRC/make_icon.py" "$OUT"
-iconutil -c icns "$OUT/HB1802Lab.iconset" -o "$R/HB1802Lab.icns"
+iconutil -c icns "$OUT/HBOlbers.iconset" -o "$R/HBOlbers.icns"
 cp "$PY/Python" "$APP/Contents/Frameworks/libPython.dylib"
 chmod u+w "$APP/Contents/Frameworks/libPython.dylib"
 install_name_tool -id @rpath/libPython.dylib "$APP/Contents/Frameworks/libPython.dylib"
@@ -34,18 +34,18 @@ rsync -a chip8/lib/ "$R/engine/chip8/lib/"
 cp "$SRC/frontpanel.py" "$R/engine/"
 mkdir -p "$R/engine/programs"
 for n in bounce countdown collision_lab keypad_probe; do cp "examples/$n.ch8" "$R/engine/programs/"; done
-cp LICENSE "$R/HB-1802-LAB-LICENSE.txt"
-cp NOTICE "$R/HB-1802-LAB-NOTICE.txt"
+cp LICENSE "$R/HB-OLBERS-LICENSE.txt"
+cp NOTICE "$R/HB-OLBERS-NOTICE.txt"
 cp "$PY/lib/python3.13/LICENSE.txt" "$R/PYTHON-LICENSE.txt"
 for arch in arm64 x86_64; do
   xcrun clang -arch "$arch" -mmacosx-version-min=14.0 -I"$PY/Headers" -c "$SRC/VIPBridge.c" -o "$OUT/bridge-$arch.o"
-  xcrun swiftc -parse-as-library -target "$arch-apple-macosx14.0" -import-objc-header "$SRC/VIPBridge.h" "$SRC/HB1802LabApp.swift" "$OUT/bridge-$arch.o" -F"/Library/Frameworks" -framework Python -Xlinker -rpath -Xlinker @executable_path/../Frameworks -o "$OUT/HB1802Lab-$arch"
+  xcrun swiftc -parse-as-library -target "$arch-apple-macosx14.0" -import-objc-header "$SRC/VIPBridge.h" "$SRC/HBOlbersApp.swift" "$OUT/bridge-$arch.o" -F"/Library/Frameworks" -framework Python -Xlinker -rpath -Xlinker @executable_path/../Frameworks -o "$OUT/HBOlbers-$arch"
 done
-lipo -create "$OUT/HB1802Lab-arm64" "$OUT/HB1802Lab-x86_64" -output "$APP/Contents/MacOS/HB1802Lab"
-install_name_tool -change "$PY/Python" @rpath/libPython.dylib "$APP/Contents/MacOS/HB1802Lab"
+lipo -create "$OUT/HBOlbers-arm64" "$OUT/HBOlbers-x86_64" -output "$APP/Contents/MacOS/HBOlbers"
+install_name_tool -change "$PY/Python" @rpath/libPython.dylib "$APP/Contents/MacOS/HBOlbers"
 for f in "$APP/Contents/Frameworks/python-modules/"*.so; do codesign --force --sign - "$f"; done
 codesign --force --sign - "$APP/Contents/Frameworks/libPython.dylib"
-codesign --force --sign - --entitlements "$SRC/HB1802Lab.entitlements" "$APP"
+codesign --force --sign - --entitlements "$SRC/HBOlbers.entitlements" "$APP"
 codesign --verify --deep --strict "$APP"
-"$APP/Contents/MacOS/HB1802Lab" --smoke-test
+"$APP/Contents/MacOS/HBOlbers" --smoke-test
 echo "$APP"
