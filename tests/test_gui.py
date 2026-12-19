@@ -65,7 +65,7 @@ class LauncherTests(unittest.TestCase):
         command = desktop.command()
         self.assertTrue(command)
         self.assertTrue(
-            command[0] == "chip8-vip" or command[-2:] == ["-m", "chip8.gui"]
+            Path(command[0]).name == "chip8-vip" or command[-2:] == ["-m", "chip8.gui"]
         )
 
     def test_install_and_uninstall_round_trip(self):
