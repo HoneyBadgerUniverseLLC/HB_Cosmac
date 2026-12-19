@@ -1,7 +1,7 @@
 [Desktop Entry]
 Type=Application
 Version=1.0
-Name=COSMAC VIP
+Name=HB Olbers
 GenericName=CHIP-8 Emulator
 Comment=Run CHIP-8 programs on an emulated COSMAC VIP
 Exec=@EXEC@ %f

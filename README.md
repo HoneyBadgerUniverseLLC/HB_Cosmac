@@ -1,6 +1,8 @@
-![HB COSMAC](hb-classic-banner.svg)
+![HB Olbers](hb-classic-banner.svg)
 
-# HB COSMAC
+# HB Olbers
+
+Formerly HB COSMAC (Apple development name HB 1802 Lab). Named for Heinrich Wilhelm Olbers, who discovered Pallas in 1802. Independent educational software; not affiliated with RCA or its successors. Existing CLI and Python package identifiers remain compatible.
 
 An emulator of the RCA COSMAC VIP, with CHIP-8 as its primary application.
 It emulates the CDP1802 processor, memory, display and keypad, and executes
@@ -9,6 +11,10 @@ engine supports additional SUPER-CHIP features.
 
 The VIP model is a functional reconstruction, not a cycle-exact hardware replica
 or a byte-for-byte copy of the historical RCA ROM.
+
+## Native macOS edition
+
+[HB Olbers for macOS](apple/macos/README.md) is a development candidate, not an App Store release.
 
 ## Getting started
 

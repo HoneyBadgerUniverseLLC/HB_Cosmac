@@ -1,4 +1,4 @@
-# The COSMAC VIP in HB COSMAC
+# The COSMAC VIP in HB Olbers
 
 The machine CHIP-8 was written for, built out of parts that are emulated one at
 a time: a CDP1802 processor, four kilobytes of RAM, a display in that RAM, a
